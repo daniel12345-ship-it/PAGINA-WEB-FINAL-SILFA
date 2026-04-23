@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Acceso — Politécnico SIL</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+
+   
+    body {
+      background: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    /*  Tarjeta blanca */
+    .auth-card {
+      background: #fff;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.4);
+      overflow: hidden;
+    }
+
+    /* ---- Cabecera roja de la tarjeta ---- */
+    .auth-head {
+      background: #DC1922;
+      padding: 24px 28px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .auth-head img {
+      background-color: #ffffff;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgb(255, 255, 255);
+      flex-shrink: 0;
+    }
+
+    .auth-head-txt h1 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .auth-head-txt span {
+      font-size: 0.62rem;
+      color: rgba(255,255,255,.7);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ---- Tabs login / registro ---- */
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 2px solid #eee;
+    }
+
+    .auth-tab {
+      padding: 13px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #888;
+      cursor: pointer;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      transition: color .15s, border-color .15s;
+    }
+
+    .auth-tab:hover { color: #DC1922; }
+    .auth-tab.activo { color: #DC1922; border-bottom-color: #DC1922; }
+
+  
+    .auth-body {
+      padding: 24px 28px 28px;
+    }
+
+    .campo {
+      margin-bottom: 14px;
+    }
+
+    .campo label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      margin-bottom: 5px;
+    }
+
+
+
+    .campo input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-family: system-ui, sans-serif;
+      color: #1a1a1a;
+      background: #fafafa;
+      outline: none;
+      transition: border-color .15s, background .15s;
+    }
+
+    .campo input:focus {
+      border-color: #DC1922;
+      background: #fff;
+    }
+
+    .campo input.error {
+      border-color: #DC1922;
+      background: #fff5f5;
+    }
+
+    /* ---- Mensajes ---- */
+    .msg-error {
+      background: #fff5f5;
+      border-left: 3px solid #DC1922;
+      padding: 9px 12px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.8rem;
+      color: #b91c1c;
+      margin-bottom: 12px;
+    }
+
+    .msg-ok {
+      background: #f0fdf4;
+      border-left: 3px solid #16a34a;
+      padding: 9px 12px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.8rem;
+      color: #15803d;
+      margin-bottom: 12px;
+    }
+
+    
+    .btn-accion {
+      width: 100%;
+      padding: 11px;
+      background: #DC1922;
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-weight: 700;
+
+      margin-top: 4px;
+    }
+
+   
+
+    /* ---- Link para cambiar de panel ---- */
+    .auth-switch {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: #888;
+    }
+
+    .auth-switch a {
+      color: #DC1922;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="auth-card">
+
+  <!-- Cabecera -->
+  <div class="auth-head">
+    <img src="img/logo fe y alegria.png" alt="Logo Fe y Alegría">
+    <div class="auth-head-txt">
+      <h1>Politécnico San Ignacio de Loyola</h1>
+      <span>Fe y Alegría &middot; La Vega</span>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="auth-tabs" role="tablist">
+    <button class="auth-tab activo" id="tab-login"
+            role="tab" aria-selected="true" aria-controls="panel-login">
+      Iniciar sesión
+    </button>
+    <button class="auth-tab" id="tab-registro"
+            role="tab" aria-selected="false" aria-controls="panel-registro">
+      Registrarse
+    </button>
+  </div>
+
+  <!-- Panel LOGIN -->
+  <div class="auth-body" id="panel-login" role="tabpanel">
+
+    <p id="error-login" class="msg-error" hidden></p>
+
+    <form id="form-login" novalidate>
+
+      <div class="campo">
+        <label for="l-usuario">Usuario</label>
+        <input type="text" id="l-usuario" name="usuario"
+               placeholder="Tu nombre de usuario"
+               autocomplete="username" required>
+      </div>
+
+      <div class="campo">
+        <label for="l-clave">Contraseña</label>
+        <div class="input-wrap">
+          <input type="password" id="l-clave" name="clave"
+                 placeholder="Tu contraseña"
+                 autocomplete="current-password" required>
+
+        </div>
+      </div>
+
+      <button type="submit" class="btn-accion">Iniciar sesión</button>
+
+    </form>
+
+    <p class="auth-switch">
+      ¿No tienes cuenta?
+      <a id="ir-registro" href="#" role="button">Regístrate aquí</a>
+    </p>
+
+  </div>
+
+  <!-- Panel REGISTRO -->
+  <div class="auth-body" id="panel-registro" role="tabpanel" hidden>
+
+    <p id="error-registro" class="msg-error" hidden></p>
+    <p id="ok-registro"    class="msg-ok"    hidden></p>
+
+    <form id="form-registro" novalidate>
+
+      <div class="campo">
+        <label for="r-nombre">Nombre completo</label>
+        <input type="text" id="r-nombre" name="nombre"
+               placeholder="Ej: Juan Pérez"
+               autocomplete="name" required>
+      </div>
+
+      <div class="campo">
+        <label for="r-usuario">Usuario</label>
+        <input type="text" id="r-usuario" name="usuario"
+               placeholder="Mínimo 3 caracteres"
+               autocomplete="username" required>
+      </div>
+
+      <div class="campo">
+        <label for="r-clave">Contraseña</label>
+        <div class="input-wrap">
+          <input type="password" id="r-clave" name="clave"
+                 placeholder="Mínimo 4 caracteres"
+                 autocomplete="new-password" required>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="r-clave2">Confirmar contraseña</label>
+        <input type="password" id="r-clave2" name="clave2"
+               placeholder="Repite la contraseña"
+               autocomplete="new-password" required>
+      </div>
+
+      <button type="submit" class="btn-accion">Crear cuenta</button>
+
+    </form>
+
+    <p class="auth-switch">
+      ¿Ya tienes cuenta?
+      <a id="ir-login" href="#" role="button">Inicia sesión</a>
+    </p>
+
+  </div>
+
+</div>
+
+<script>
+  // Conectar los tabs con los paneles
+  document.getElementById('tab-login').addEventListener('click', function () {
+    document.getElementById('panel-login').hidden  = false;
+    document.getElementById('panel-registro').hidden = true;
+    document.getElementById('tab-login').classList.add('activo');
+    document.getElementById('tab-registro').classList.remove('activo');
+    document.getElementById('tab-login').setAttribute('aria-selected', 'true');
+    document.getElementById('tab-registro').setAttribute('aria-selected', 'false');
+  });
+
+  document.getElementById('tab-registro').addEventListener('click', function () {
+    document.getElementById('panel-login').hidden  = true;
+    document.getElementById('panel-registro').hidden = false;
+    document.getElementById('tab-login').classList.remove('activo');
+    document.getElementById('tab-registro').classList.add('activo');
+    document.getElementById('tab-login').setAttribute('aria-selected', 'false');
+    document.getElementById('tab-registro').setAttribute('aria-selected', 'true');
+  });
+</script>
+
+<script src="login.js"></script>
+</body>
+</html>
